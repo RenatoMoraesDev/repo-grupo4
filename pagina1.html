@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tutorial de Git — Fundamentos</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #0f172a;
+            color: #e5e7eb;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .container {
+            max-width: 900px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #38bdf8;
+        }
+
+        .code-block {
+            background: #020617;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-family: "Consolas", "Fira Code", monospace;
+            font-size: 0.9rem;
+            color: #e5e7eb;
+            margin-bottom: 12px;
+            border: 1px solid #1f2937;
+        }
+
+        .badge-topic {
+            background: #1d4ed8;
+            color: #e5e7eb;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .section {
+            margin-bottom: 32px;
+        }
+
+        a {
+            color: #38bdf8;
+        }
+
+        a:hover {
+            color: #0ea5e9;
+        }
+
+        hr {
+            border-color: #1f2937;
+        }
+    </style>
+</head>
+
+<body class="p-4">
+
+    <div class="container">
+
+        <h1 class="mb-3 text-center">Git — Fundamentos</h1>
+        <p class="text-center mb-4">
+            Esta página explica os conceitos e comandos essenciais para começar a usar o
+            <strong>Git</strong> e o <strong>GitHub</strong>: criar um repositório, registar alterações,
+            conectar ao remoto e consultar o histórico.
+        </p>
+
+        <hr>
+
+        <!-- Secção 1: O que é o Git -->
+        <div class="section">
+            <span class="badge-topic">Conceitos</span>
+            <h2 class="mt-3">1. O que é o Git e por que usar</h2>
+            <p>
+                O <strong>Git</strong> é um sistema de controlo de versões: guarda o histórico de todas as
+                alterações feitas nos ficheiros de um projeto, permitindo voltar atrás, comparar versões e
+                trabalhar em equipa sem perder trabalho.
+            </p>
+            <p>
+                O <strong>GitHub</strong> é uma plataforma onde os repositórios Git podem ser guardados
+                remotamente, partilhados e usados para colaborar com outras pessoas.
+            </p>
+        </div>
+
+        <hr>
+
+        <!-- Secção 2: Iniciar um repositório -->
+        <div class="section">
+            <span class="badge-topic">Iniciar repositório</span>
+            <h2 class="mt-3">2. Iniciar um repositório</h2>
+            <p>
+                Há duas formas de começar a trabalhar com um repositório Git: criar um novo do zero ou obter
+                uma cópia de um repositório já existente.
+            </p>
+
+            <h3>2.1 Criar um novo repositório</h3>
+            <div class="code-block">
+                git init
+            </div>
+            <p>
+                Este comando transforma a pasta atual num repositório Git, começando a rastrear o seu
+                histórico de alterações.
+            </p>
+
+            <h3>2.2 Obter uma cópia de um repositório existente</h3>
+            <div class="code-block">
+                git clone https://github.com/utilizador/repositorio.git
+            </div>
+            <p>
+                O <code>git clone</code> copia um repositório remoto (por exemplo, do GitHub) para a máquina
+                local, já com todo o histórico incluído.
+            </p>
+        </div>
+
+        <hr>
+
+        <!-- Secção 3: Ciclo básico de trabalho -->
+        <div class="section">
+            <span class="badge-topic">Ciclo básico</span>
+            <h2 class="mt-3">3. Ciclo básico de trabalho</h2>
+            <p>
+                O dia a dia com Git segue normalmente três passos: verificar o estado, preparar as
+                alterações e registá-las com um commit.
+            </p>
+
+            <h3>3.1 Verificar o estado do repositório</h3>
+            <div class="code-block">
+                git status
+            </div>
+            <p>
+                Mostra quais ficheiros foram alterados, quais estão prontos para commit e quais ainda não
+                estão a ser rastreados.
+            </p>
+
+            <h3>3.2 Preparar as alterações (staging)</h3>
+            <div class="code-block">
+                git add ficheiro.txt<br>
+                git add .
+            </div>
+            <p>
+                O <code>git add</code> seleciona as alterações que vão fazer parte do próximo commit. Usar
+                <code>.</code> adiciona todas as alterações da pasta atual.
+            </p>
+
+            <h3>3.3 Registar as alterações (commit)</h3>
+            <div class="code-block">
+                git commit -m "Adiciona página inicial"
+            </div>
+            <p>
+                Cada commit guarda uma fotografia do projeto naquele momento, com uma mensagem que explica o
+                que foi feito.
+            </p>
+        </div>
+
+        <hr>
+
+        <!-- Secção 4: Conectar ao GitHub -->
+        <div class="section">
+            <span class="badge-topic">GitHub</span>
+            <h2 class="mt-3">4. Conectar ao GitHub</h2>
+            <p>
+                Depois de ter um repositório local, é possível associá-lo a um repositório remoto no GitHub
+                e enviar o trabalho para lá.
+            </p>
+
+            <h3>4.1 Associar o repositório remoto</h3>
+            <div class="code-block">
+                git remote add origin https://github.com/utilizador/repositorio.git
+            </div>
+            <p>
+                Este comando associa o repositório local a um endereço remoto, identificado pelo nome
+                <code>origin</code>.
+            </p>
+
+            <h3>4.2 Enviar as alterações para o GitHub</h3>
+            <div class="code-block">
+                git push -u origin main
+            </div>
+            <p>
+                O <code>git push</code> envia os commits locais para o repositório remoto. O parâmetro
+                <code>-u</code> associa a branch local <code>main</code> à branch remota, para que os
+                próximos <code>push</code> possam ser feitos apenas com <code>git push</code>.
+            </p>
+        </div>
+
+        <hr>
+
+        <!-- Secção 5: Histórico -->
+        <div class="section">
+            <span class="badge-topic">Histórico</span>
+            <h2 class="mt-3">5. Ver o histórico do projeto</h2>
+            <p>
+                O Git mantém um registo completo de todos os commits, o que permite perceber como o projeto
+                evoluiu ao longo do tempo.
+            </p>
+
+            <h3>5.1 Histórico detalhado</h3>
+            <div class="code-block">
+                git log
+            </div>
+            <p>
+                Mostra a lista de commits, com autor, data e mensagem completa.
+            </p>
+
+            <h3>5.2 Histórico resumido</h3>
+            <div class="code-block">
+                git log --oneline
+            </div>
+            <p>
+                Apresenta cada commit numa única linha, com um identificador curto e a mensagem, útil para
+                ter uma visão geral rápida do histórico.
+            </p>
+        </div>
+
+        <hr>
+
+        <!-- Secção 6: .gitignore -->
+        <div class="section">
+            <span class="badge-topic">.gitignore</span>
+            <h2 class="mt-3">6. Ignorar ficheiros</h2>
+            <p>
+                Nem todos os ficheiros de um projeto devem ser guardados no repositório (por exemplo,
+                ficheiros temporários, dependências instaladas ou configurações locais). O ficheiro
+                <code>.gitignore</code> permite dizer ao Git quais ficheiros ou pastas ignorar.
+            </p>
+
+            <h3>6.1 Exemplo de .gitignore</h3>
+            <div class="code-block">
+                node_modules/<br>
+                *.log<br>
+                .env
+            </div>
+            <p>
+                Cada linha do ficheiro <code>.gitignore</code> corresponde a um padrão de ficheiros ou
+                pastas que o Git deve ignorar ao rastrear alterações.
+            </p>
+        </div>
+
+        <hr>
+
+        <p class="text-center mt-4">
+            <small>Projeto UC00615 — Página de fundamentos de Git.</small>
+        </p>
+
+    </div>
+
+</body>
+
+</html>
