@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branches e Merge</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS do projeto -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="p-4">
+
+    <div class="container">
+
+        <h1 class="text-center text-gradient mb-4">
+            Branches e Merge no Git
+        </h1>
+
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h3>O que são Branches?</h3>
+
+                <p>
+                    Uma <strong>branch</strong> é uma ramificação do projeto que permite
+                    desenvolver novas funcionalidades sem alterar a versão principal.
+                    Cada membro da equipa pode trabalhar na sua própria branch de forma
+                    independente.
+                </p>
+
+                <h5>Comandos principais</h5>
+
+                <ul>
+                    <li><code>git branch</code> - Lista as branches existentes.</li>
+                    <li><code>git branch nome-da-branch</code> - Cria uma nova branch.</li>
+                    <li><code>git checkout nome-da-branch</code> - Muda para outra branch.</li>
+                    <li><code>git checkout -b nome-da-branch</code> - Cria e muda para a nova branch.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h3>O que é o Merge?</h3>
+
+                <p>
+                    O <strong>merge</strong> é utilizado para juntar as alterações feitas
+                    numa branch com outra, normalmente com a branch principal
+                    (<code>master</code> ou <code>main</code>).
+                </p>
+
+                <h5>Exemplo</h5>
+
+                <pre><code>git checkout master
+git merge pagina2</code></pre>
+
+                <p>
+                    Este exemplo junta todas as alterações da branch
+                    <strong>pagina2</strong> à branch principal.
+                </p>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="index.html" class="btn btn-custom">
+                Voltar à Página Inicial
+            </a>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
