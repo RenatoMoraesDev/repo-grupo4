@@ -6,73 +6,263 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Branches e Merge</title>
 
-    <!-- Bootstrap CSS -->
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- CSS do projeto -->
-    <link rel="stylesheet" href="style.css">
+    <style>
+        body{
+            background:#0f172a;
+            color:#e5e7eb;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        .hero{
+            text-align:center;
+            padding:50px 0;
+        }
+
+        .hero img{
+            width:100%;
+            max-width:900px;
+            border-radius:15px;
+            box-shadow:0 0 25px rgba(56,189,248,.25);
+        }
+
+        h1,h2{
+            color:#38bdf8;
+            font-weight:bold;
+        }
+
+        p{
+            color:#d1d5db;
+            line-height:1.8;
+        }
+
+        .card{
+            background:#172033;
+            border:none;
+            border-radius:15px;
+            margin-bottom:30px;
+            box-shadow:0 5px 20px rgba(0,0,0,.35);
+        }
+
+        .card-body{
+            padding:30px;
+        }
+
+        ul li{
+            margin-bottom:10px;
+        }
+
+        pre{
+            background:#020617;
+            color:#38bdf8;
+            padding:20px;
+            border-radius:10px;
+            overflow:auto;
+        }
+
+        code{
+            color:#38bdf8;
+        }
+
+        hr{
+            border-color:#334155;
+        }
+
+        .btn-custom{
+            background:#38bdf8;
+            color:white;
+            border:none;
+            padding:12px 30px;
+            border-radius:10px;
+            font-weight:bold;
+        }
+
+        .btn-custom:hover{
+            background:#0ea5e9;
+            color:white;
+        }
+    </style>
+
 </head>
 
-<body class="p-4">
+<body>
 
-    <div class="container">
+<div class="container py-5">
 
-        <h1 class="text-center text-gradient mb-4">
-            Branches e Merge no Git
-        </h1>
+    <!-- Cabeçalho -->
+    <div class="hero">
 
-        <div class="card shadow mb-4">
-            <div class="card-body">
-                <h3>O que são Branches?</h3>
+        <img src="img/img2.jpg" alt="Branches e Merge">
 
-                <p>
-                    Uma <strong>branch</strong> é uma ramificação do projeto que permite
-                    desenvolver novas funcionalidades sem alterar a versão principal.
-                    Cada membro da equipa pode trabalhar na sua própria branch de forma
-                    independente.
-                </p>
+        <h1 class="mt-4">Branches e Merge no Git</h1>
 
-                <h5>Comandos principais</h5>
-
-                <ul>
-                    <li><code>git branch</code> - Lista as branches existentes.</li>
-                    <li><code>git branch nome-da-branch</code> - Cria uma nova branch.</li>
-                    <li><code>git checkout nome-da-branch</code> - Muda para outra branch.</li>
-                    <li><code>git checkout -b nome-da-branch</code> - Cria e muda para a nova branch.</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="card shadow mb-4">
-            <div class="card-body">
-                <h3>O que é o Merge?</h3>
-
-                <p>
-                    O <strong>merge</strong> é utilizado para juntar as alterações feitas
-                    numa branch com outra, normalmente com a branch principal
-                    (<code>master</code> ou <code>main</code>).
-                </p>
-
-                <h5>Exemplo</h5>
-
-                <pre><code>git checkout master
-git merge pagina2</code></pre>
-
-                <p>
-                    Este exemplo junta todas as alterações da branch
-                    <strong>pagina2</strong> à branch principal.
-                </p>
-            </div>
-        </div>
-
-        <div class="text-center">
-            <a href="index.html" class="btn btn-custom">
-                Voltar à Página Inicial
-            </a>
-        </div>
+        <p class="lead">
+            As <strong>Branches</strong> e o <strong>Merge</strong> são funcionalidades essenciais do Git.
+            Elas permitem desenvolver novas funcionalidades sem alterar a versão principal
+            do projeto e facilitam o trabalho colaborativo entre programadores.
+        </p>
 
     </div>
 
-</body>
+    <hr>
 
+    <!-- Branches -->
+    <div class="card">
+        <div class="card-body">
+
+            <h2>1. O que são Branches?</h2>
+
+            <p>
+                Uma <strong>branch</strong> é uma linha de desenvolvimento independente.
+                Ela funciona como uma cópia da branch principal, permitindo criar novas
+                funcionalidades, corrigir erros ou testar alterações sem comprometer
+                o código principal.
+            </p>
+
+            <p>
+                Cada membro da equipa pode trabalhar na sua própria branch e,
+                quando terminar, juntar o seu trabalho ao projeto.
+            </p>
+
+        </div>
+    </div>
+
+    <!-- Vantagens -->
+    <div class="card">
+        <div class="card-body">
+
+            <h2>2. Vantagens das Branches</h2>
+
+            <ul>
+                <li>Permitem trabalhar em equipa.</li>
+                <li>Protegem a branch principal.</li>
+                <li>Facilitam o desenvolvimento de novas funcionalidades.</li>
+                <li>Permitem testar alterações antes de as integrar.</li>
+                <li>Organizam melhor o projeto.</li>
+            </ul>
+
+        </div>
+    </div>
+
+    <!-- Comandos -->
+    <div class="card">
+        <div class="card-body">
+
+            <h2>3. Comandos mais utilizados</h2>
+
+<pre><code>git branch
+
+git branch pagina2
+
+git checkout pagina2
+
+git checkout -b pagina2</code></pre>
+
+            <p>
+                Estes comandos permitem listar, criar e mudar entre branches.
+            </p>
+
+        </div>
+    </div>
+
+    <!-- Merge -->
+    <div class="card">
+        <div class="card-body">
+
+            <h2>4. O que é o Merge?</h2>
+
+            <p>
+                O <strong>merge</strong> é utilizado para juntar as alterações de uma
+                branch a outra. Depois de concluir uma funcionalidade,
+                utiliza-se o merge para integrar essas alterações na branch principal.
+            </p>
+
+<pre><code>git checkout master
+
+git merge pagina2</code></pre>
+
+            <p>
+                Após executar estes comandos, todas as alterações realizadas
+                na branch <strong>pagina2</strong> passam a fazer parte da
+                branch principal.
+            </p>
+
+        </div>
+    </div>
+
+    <!-- Fluxo -->
+    <div class="card">
+        <div class="card-body">
+
+            <h2>5. Exemplo de Fluxo de Trabalho</h2>
+
+<pre><code>git checkout -b pagina2
+
+Editar os ficheiros
+
+git add .
+
+git commit -m "Criada a página 2"
+
+git checkout master
+
+git merge pagina2
+
+git push origin master</code></pre>
+
+            <p>
+                Este é um exemplo simples do ciclo de trabalho utilizado
+                durante o desenvolvimento de uma nova funcionalidade.
+            </p>
+
+        </div>
+    </div>
+
+    <!-- Boas práticas -->
+    <div class="card">
+        <div class="card-body">
+
+            <h2>6. Boas Práticas</h2>
+
+            <ul>
+                <li>Criar uma branch para cada nova funcionalidade.</li>
+                <li>Utilizar nomes descritivos nas branches.</li>
+                <li>Fazer commits pequenos e frequentes.</li>
+                <li>Atualizar a branch principal antes do merge.</li>
+                <li>Resolver conflitos antes de concluir o merge.</li>
+                <li>Testar todas as alterações antes de integrar o código.</li>
+            </ul>
+
+        </div>
+    </div>
+
+    <!-- Conclusão -->
+    <div class="card">
+        <div class="card-body">
+
+            <h2>Conclusão</h2>
+
+            <p>
+                As <strong>Branches</strong> permitem que vários programadores
+                trabalhem no mesmo projeto de forma independente e organizada.
+                O <strong>Merge</strong> é responsável por integrar essas alterações,
+                mantendo o histórico do projeto consistente e facilitando a colaboração.
+            </p>
+
+        </div>
+    </div>
+
+    <div class="text-center mt-5">
+
+        <a href="index.html" class="btn btn-custom">
+            ⬅ Voltar à Página Inicial
+        </a>
+
+    </div>
+
+</div>
+
+</body>
 </html>
