@@ -1,0 +1,41 @@
+body {
+    background: linear-gradient(135deg, #e0e7ff, #f5f3ff);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
+
+.custom-card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    transition: transform .2s, box-shadow .2s;
+    background-color: #ffffff;
+}
+
+.custom-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.card-img-top {
+    height: 180px;
+    object-fit: cover;
+}
+
+.btn-custom {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    border: none;
+    color: white;
+    font-weight: 600;
+    transition: background .3s;
+}
+
+.btn-custom:hover {
+    background: linear-gradient(90deg, #2575fc, #6a11cb);
+}
